@@ -839,10 +839,13 @@ Response 201 (application/json):
 ### 2) Listar vendas
 
 Metodo:
-- GET /api/CageOutTransaction
+- GET /api/CageOutTransaction?page=1&pageSize=50
 
-Response 200:
-- Lista de vendas em ordem decrescente de horario de conclusao. Cada registro inclui total, quantidade e itens.
+`page` comeca em 1; `pageSize` vai de 1 a 100 (padrao 50). A resposta contem
+`items` com resumos sem os itens da venda, `page`, `pageSize`, `totalCount` e
+`totalPages`. Os registros sao ordenados por horario de conclusao decrescente;
+use `GET /api/CageOutTransaction/{id}` para consultar os itens completos.
+Parametros invalidos retornam 400.
 
 ### 3) Consultar venda por ID
 

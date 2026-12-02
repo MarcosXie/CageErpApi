@@ -68,7 +68,7 @@ public class BaseRepository<TDao, TEntity> : IBaseRepository<TDao, TEntity>
 			.FirstOrDefaultAsync(x => x.Id!.Equals(id), cancellationToken: cancellationToken);
 
 		return entity is null
-			? throw new Exception($"{nameof(TDao)} com id = {id}")
+			? throw new NotFoundException($"{nameof(TDao)} com id = {id}")
 		: Mapper.Map<TEntity>(entity);
 	}
 

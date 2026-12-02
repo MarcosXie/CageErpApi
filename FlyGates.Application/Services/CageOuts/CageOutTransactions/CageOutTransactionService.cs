@@ -37,10 +37,19 @@ public class CageOutTransactionService(ICageOutTransactionRepository repository,
         return mapper.Map<CageOutTransactionResponseDto>(created);
     }
 
-    public async Task<List<CageOutTransactionResponseDto>> GetAllAsync()
+    public async Task<CageOutTransactionPageDto> GetPageAsync(int page, int pageSize)
     {
-        var transactions = await repository.GetAllWithItemsAsync();
-        return mapper.Map<List<CageOutTransactionResponseDto>>(transactions);
+        var (transactions, totalCount) = await repository.GetPageAsync((page - 1) * pageSize, pageSize);
+        var items = transactions.Select(transaction => new CageOutTransactionSummaryDto(
+            transaction.Id,
+            transaction.ClientTransactionId,
+            transaction.CheckoutId,
+            transaction.CompletedAt,
+            transaction.TotalAmount,
+            transaction.ItemCount,
+            transaction.CreatedAt)).ToList();
+        var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+        return new CageOutTransactionPageDto(items, page, pageSize, totalCount, totalPages);
     }
 
     public async Task<CageOutTransactionResponseDto?> GetByIdAsync(Guid id)

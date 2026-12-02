@@ -19,15 +19,18 @@ public class CageOutTransactionRepository(FlyGatesDbContext context, IMapper map
         return transaction is null ? null : Mapper.Map<CageOutTransaction>(transaction);
     }
 
-    public async Task<List<CageOutTransaction>> GetAllWithItemsAsync()
+    public async Task<(List<CageOutTransaction> Items, int TotalCount)> GetPageAsync(int skip, int take)
     {
-        var transactions = await Context.CageOutTransactions
-            .AsNoTracking()
-            .Include(x => x.Items)
+        var query = Context.CageOutTransactions.AsNoTracking();
+        var totalCount = await query.CountAsync();
+        var transactions = await query
             .OrderByDescending(x => x.CompletedAt)
+            .ThenByDescending(x => x.Id)
+            .Skip(skip)
+            .Take(take)
             .ToListAsync();
 
-        return Mapper.Map<List<CageOutTransaction>>(transactions);
+        return (Mapper.Map<List<CageOutTransaction>>(transactions), totalCount);
     }
 
     public async Task<CageOutTransaction?> GetByIdWithItemsAsync(Guid id)

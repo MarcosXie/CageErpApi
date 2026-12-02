@@ -8,11 +8,13 @@ namespace FlyGates.Controllers.CageOuts;
 public class CageOutTransactionController(ICageOutTransactionService service) : ControllerBase
 {
     [HttpGet]
-    [ProducesResponseType(typeof(List<CageOutTransactionResponseDto>), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAll()
+    [ProducesResponseType(typeof(CageOutTransactionPageDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAll([FromQuery] int page = 1, [FromQuery] int pageSize = 50)
     {
-        var transactions = await service.GetAllAsync();
-        return Ok(transactions);
+        if (page < 1 || pageSize is < 1 or > 100 || (long)(page - 1) * pageSize > int.MaxValue)
+            return BadRequest(new { message = "Informe uma página válida e um pageSize entre 1 e 100." });
+
+        return Ok(await service.GetPageAsync(page, pageSize));
     }
 
     [HttpGet("{id:guid}")]
