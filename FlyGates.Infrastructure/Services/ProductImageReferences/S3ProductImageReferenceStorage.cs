@@ -33,7 +33,7 @@ public sealed class S3ProductImageReferenceStorage(
                     ContinuationToken = continuationToken,
                 }, token).ConfigureAwait(false);
 
-                objects.AddRange(response.S3Objects.Select(item => new ProductImageReferenceStorageObject(
+                objects.AddRange((response.S3Objects ?? []).Select(item => new ProductImageReferenceStorageObject(
                     item.Key[prefix.Length..],
                     item.Size ?? 0,
                     AsUtcOffset(item.LastModified))));
