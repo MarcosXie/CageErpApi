@@ -13,4 +13,6 @@ public class TotvsMockProdutoDao : BaseDao
 
     /// <summary>Tolerância de peso (kg) específica do produto; null usa o padrão global do CageOuts.</summary>
     public decimal? ToleranciaPesoKg { get; set; }
+
+    public bool DesabilitarValidacaoPeso { get; set; }
 }

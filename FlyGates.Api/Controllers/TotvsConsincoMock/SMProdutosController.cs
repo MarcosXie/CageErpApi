@@ -82,7 +82,8 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
                     perfil.PesoLiquido,
                     perfil.PesoBruto,
                     x.IsActive,
-                    x.ToleranciaPesoKg
+                    x.ToleranciaPesoKg,
+                    x.DesabilitarValidacaoPeso
                 );
             })
             .ToList();
@@ -112,7 +113,8 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
             perfil.PesoLiquido,
             perfil.PesoBruto,
             entity.IsActive,
-            entity.ToleranciaPesoKg
+            entity.ToleranciaPesoKg,
+            entity.DesabilitarValidacaoPeso
         );
 
         return Ok(produto);
@@ -144,7 +146,8 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
             perfil.PesoLiquido,
             perfil.PesoBruto,
             entity.IsActive,
-            entity.ToleranciaPesoKg
+            entity.ToleranciaPesoKg,
+            entity.DesabilitarValidacaoPeso
         );
 
         return Ok(produto);
@@ -171,6 +174,7 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
             PesoLiquido = request.PesoLiquido,
             PesoBruto = request.PesoBruto,
             ToleranciaPesoKg = request.ToleranciaPesoKg,
+            DesabilitarValidacaoPeso = request.DesabilitarValidacaoPeso,
             IsActive = request.IsActive,
             CreatedAt = now,
             UpdatedAt = now
@@ -191,7 +195,8 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
                 BuildLegacyPerfil(entity).PesoLiquido,
                 BuildLegacyPerfil(entity).PesoBruto,
                 entity.IsActive,
-                entity.ToleranciaPesoKg
+                entity.ToleranciaPesoKg,
+                entity.DesabilitarValidacaoPeso
             ));
     }
 
@@ -217,6 +222,7 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
         entity.PesoLiquido = request.PesoLiquido;
         entity.PesoBruto = request.PesoBruto;
         entity.ToleranciaPesoKg = request.ToleranciaPesoKg;
+        entity.DesabilitarValidacaoPeso = request.DesabilitarValidacaoPeso;
         entity.IsActive = request.IsActive;
         entity.UpdatedAt = DateTime.UtcNow;
 
@@ -232,7 +238,8 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
             BuildLegacyPerfil(entity).PesoLiquido,
             BuildLegacyPerfil(entity).PesoBruto,
             entity.IsActive,
-            entity.ToleranciaPesoKg
+            entity.ToleranciaPesoKg,
+            entity.DesabilitarValidacaoPeso
         ));
     }
 
@@ -367,7 +374,8 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
                     idProduto,
                     idProduto,
                     produto.UpdatedAt,
-                    produto.ToleranciaPesoKg
+                    produto.ToleranciaPesoKg,
+                    produto.DesabilitarValidacaoPeso
                 );
             })
             .ToList();
@@ -508,8 +516,8 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
         );
     }
 
-    public record CreateProdutoRequest(string Nome, string CodigoBarras, decimal Preco, decimal PesoLiquido, decimal PesoBruto, bool IsActive = true, decimal? ToleranciaPesoKg = null);
-    public record UpdateProdutoRequest(string Nome, string CodigoBarras, decimal Preco, decimal PesoLiquido, decimal PesoBruto, bool IsActive = true, decimal? ToleranciaPesoKg = null);
+    public record CreateProdutoRequest(string Nome, string CodigoBarras, decimal Preco, decimal PesoLiquido, decimal PesoBruto, bool IsActive = true, decimal? ToleranciaPesoKg = null, bool DesabilitarValidacaoPeso = false);
+    public record UpdateProdutoRequest(string Nome, string CodigoBarras, decimal Preco, decimal PesoLiquido, decimal PesoBruto, bool IsActive = true, decimal? ToleranciaPesoKg = null, bool DesabilitarValidacaoPeso = false);
     public record ProdutoResponse(
         Guid Id,
         string Nome,
@@ -520,7 +528,8 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
         decimal PesoLiquido,
         decimal PesoBruto,
         bool IsActive,
-        decimal? ToleranciaPesoKg = null
+        decimal? ToleranciaPesoKg = null,
+        bool DesabilitarValidacaoPeso = false
     );
 
     public record PrecoProdutoResponse(
@@ -598,7 +607,8 @@ public class SMProdutosController(FlyGatesDbContext context) : ControllerBase
         int IdFamilia,
         int IdProdutoBase,
         DateTime DataUltimaAtualizacao,
-        decimal? ToleranciaPesoKg = null
+        decimal? ToleranciaPesoKg = null,
+        bool DesabilitarValidacaoPeso = false
     );
 
     private record ProdutoLegacyPerfil(

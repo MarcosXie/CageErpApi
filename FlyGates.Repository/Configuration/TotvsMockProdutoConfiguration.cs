@@ -39,6 +39,10 @@ public class TotvsMockProdutoConfiguration : IEntityTypeConfiguration<TotvsMockP
             .HasDefaultValue(true)
             .IsRequired();
 
+        entity.Property(x => x.DesabilitarValidacaoPeso)
+            .HasDefaultValue(false)
+            .IsRequired();
+
         entity.HasIndex(x => x.CodigoBarras)
             .IsUnique()
             .HasDatabaseName("ix_totvs_mock_produto_codigo_barras");
